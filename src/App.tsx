@@ -6,6 +6,7 @@ import Comparison from './components/Comparison'
 import BudgetBreakdown from './components/BudgetBreakdown'
 import HeartMessage from './components/HeartMessage'
 import DonateQR from './components/DonateQR'
+import DonorsWall from './components/DonorsWall'
 import Disclaimer from './components/Disclaimer'
 import Footer from './components/Footer'
 
@@ -20,6 +21,7 @@ function App() {
       <BudgetBreakdown />
       <HeartMessage />
       <DonateQR />
+      <DonorsWall />
       <Disclaimer />
       <Footer />
     </div>

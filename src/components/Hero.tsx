@@ -1,4 +1,17 @@
+import { useState } from 'react';
+
 export default function Hero() {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const downloadImage = (imageSrc: string, bankName: string) => {
+    const link = document.createElement('a');
+    link.href = imageSrc;
+    link.download = `${bankName}-QR-Code.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <section className="py-16 md:py-32 px-4">
       <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -40,7 +53,8 @@ export default function Hero() {
               <img 
                 src="/image-1765508445001.png" 
                 alt="OCB Bank QR Code" 
-                className="w-48 h-48 md:w-56 md:h-56 rounded-xl shadow-lg object-cover"
+                className="w-48 h-48 md:w-56 md:h-56 rounded-xl shadow-lg object-cover cursor-pointer hover:shadow-xl transition-shadow"
+                onClick={() => setSelectedImage('/image-1765508445001.png')}
               />
               <p className="text-sm font-semibold text-gray-700 mt-3">Ngân hàng OCB</p>
             </div>
@@ -50,13 +64,61 @@ export default function Hero() {
               <img 
                 src="/image-1765508459511.png" 
                 alt="Vietcombank QR Code" 
-                className="w-48 h-48 md:w-56 md:h-56 rounded-xl shadow-lg object-cover"
+                className="w-48 h-48 md:w-56 md:h-56 rounded-xl shadow-lg object-cover cursor-pointer hover:shadow-xl transition-shadow"
+                onClick={() => setSelectedImage('/image-1765508459511.png')}
               />
               <p className="text-sm font-semibold text-gray-700 mt-3">Ngân hàng Vietcombank</p>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Modal hiển thị ảnh phóng to */}
+      {selectedImage && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+          onClick={() => setSelectedImage(null)}
+        >
+          <div 
+            className="bg-white rounded-lg shadow-2xl max-w-2xl w-full relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Nút đóng */}
+            <button
+              onClick={() => setSelectedImage(null)}
+              className="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full hover:bg-gray-200 transition"
+            >
+              ✕
+            </button>
+
+            {/* Ảnh phóng to */}
+            <img 
+              src={selectedImage} 
+              alt="QR Code Enlarged" 
+              className="w-full h-auto rounded-t-lg"
+            />
+
+            {/* Nút tải xuống */}
+            <div className="p-6 bg-white rounded-b-lg flex gap-4">
+              <button
+                onClick={() => {
+                  const bankName = selectedImage.includes('1765508445001') ? 'OCB' : 'Vietcombank';
+                  downloadImage(selectedImage, bankName);
+                }}
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2"
+              >
+                ⬇️ Tải ảnh xuống
+              </button>
+              <button
+                onClick={() => setSelectedImage(null)}
+                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-3 px-4 rounded-lg transition duration-200"
+              >
+                Đóng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
